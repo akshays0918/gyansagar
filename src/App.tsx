@@ -189,11 +189,19 @@ function Hero() {
       <img
         src="https://images.pexels.com/photos/5212342/pexels-photo-5212342.jpeg?auto=compress&cs=tinysrgb&w=1920"
         alt="Students in a classroom raising hands"
-        className="absolute inset-0 h-full w-full object-cover opacity-25"
+        className="hero-background-image absolute inset-0 h-full w-full object-cover opacity-25"
       />
       <div className="absolute inset-0 bg-gradient-to-br from-blue-950/95 via-blue-900/85 to-blue-950/95" />
-      <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
-      <div className="absolute bottom-0 -left-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" />
+      <div className="hero-glow hero-glow--blue absolute -top-24 -right-24 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
+      <div className="hero-glow hero-glow--amber absolute bottom-0 -left-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" />
+      <div aria-hidden="true" className="hero-motion-art pointer-events-none absolute right-8 top-1/2 hidden xl:block">
+        <div className="hero-motion-ring" />
+        <div className="hero-motion-book">
+          <BookOpen className="h-10 w-10" />
+        </div>
+        <span className="hero-motion-dot hero-motion-dot--one" />
+        <span className="hero-motion-dot hero-motion-dot--two" />
+      </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 w-full">
         <div className="max-w-3xl">
@@ -207,7 +215,7 @@ function Hero() {
           <Reveal delay={100}>
             <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.15] tracking-tight">
               Where Muzaffarpur's students
-              <span className="block bg-gradient-to-r from-amber-300 to-amber-400 bg-clip-text text-transparent">
+              <span className="hero-title-highlight block bg-gradient-to-r from-amber-300 to-amber-400 bg-clip-text text-transparent">
                 build their tomorrow.
               </span>
             </h1>
@@ -483,7 +491,7 @@ function Faq() {
   );
 }
 
-type FormState = 'idle' | 'submitting' | 'success' | 'error';
+type FormState = 'idle' | 'submitting' | 'success' | 'notification_error' | 'error';
 
 function EnquiryForm() {
   const [form, setForm] = useState({ name: '', phone: '', course: '', message: '' });
@@ -499,17 +507,22 @@ function EnquiryForm() {
       return;
     }
     setState('submitting');
-    const { error } = await supabase.from('enquiries').insert({
-      name: form.name.trim(),
-      phone: form.phone.trim(),
-      course: form.course || null,
-      message: form.message.trim() || null,
+    const { data, error } = await supabase.functions.invoke<{
+      saved: boolean;
+      notificationSent: boolean;
+    }>('send-enquiry', {
+      body: {
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        course: form.course || null,
+        message: form.message.trim() || null,
+      },
     });
-    if (error) {
+    if (error || !data?.saved) {
       setState('error');
       return;
     }
-    setState('success');
+    setState(data.notificationSent ? 'success' : 'notification_error');
     setForm({ name: '', phone: '', course: '', message: '' });
   };
 
@@ -587,14 +600,22 @@ function EnquiryForm() {
 
           <Reveal delay={120}>
             <div className="rounded-3xl border border-gray-200 bg-gray-50 p-7 sm:p-9 shadow-xl shadow-blue-900/5">
-              {state === 'success' ? (
+              {state === 'success' || state === 'notification_error' ? (
                 <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
-                    <CheckCircle2 className="h-9 w-9 text-blue-700" />
+                    {state === 'success' ? (
+                      <CheckCircle2 className="h-9 w-9 text-blue-700" />
+                    ) : (
+                      <Mail className="h-8 w-8 text-amber-600" />
+                    )}
                   </span>
-                  <h3 className="mt-6 text-2xl font-bold text-gray-900">Enquiry received!</h3>
+                  <h3 className="mt-6 text-2xl font-bold text-gray-900">
+                    {state === 'success' ? 'Enquiry received!' : 'Enquiry saved'}
+                  </h3>
                   <p className="mt-3 max-w-sm text-gray-600 leading-relaxed">
-                    Thank you for reaching out. Our team will call you shortly to schedule your demo class.
+                    {state === 'success'
+                      ? 'Thank you for reaching out. Our team will call you shortly to schedule your demo class.'
+                      : 'Your enquiry was saved, but we could not send the email alert. Please contact us directly so we can follow up.'}
                   </p>
                   <button
                     onClick={() => setState('idle')}
