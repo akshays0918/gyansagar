@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { GraduationCap, Menu, X, Star, MapPin, Clock, Instagram, Mail, Send, CheckCircle2, Loader2, ChevronDown, Users, ClipboardCheck, FileText, IndianRupee, Trophy, BookOpen, Calculator, FlaskConical, Target, Languages, Presentation } from 'lucide-react';
+import { GraduationCap, Menu, X, Star, MapPin, Clock, Instagram, Mail, Send, CheckCircle2, Loader2, ChevronDown, Users, ClipboardCheck, FileText, IndianRupee, Trophy, BookOpen, Calculator, FlaskConical, Target, Languages, Presentation, Moon, Sun } from 'lucide-react';
 import { SITE, STATS, COURSES, FEATURES, TESTIMONIALS, FAQS, type Course, type Feature } from '@/data/site';
 import { supabase } from '@/lib/supabase';
 
@@ -70,7 +70,7 @@ function Reveal({ children, className = '', delay = 0 }: { children: React.React
   );
 }
 
-function Header() {
+function Header({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -84,18 +84,18 @@ function Header() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/95 backdrop-blur shadow-md shadow-emerald-900/5' : 'bg-transparent'
+        scrolled ? 'bg-white/95 backdrop-blur shadow-md shadow-blue-900/5' : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-lg shadow-emerald-700/30">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 text-white shadow-lg shadow-blue-700/30">
               <GraduationCap className="h-6 w-6" />
             </span>
             <span className={`font-bold leading-tight transition-colors ${scrolled ? 'text-gray-900' : 'text-white'}`}>
               <span className="block text-sm sm:text-base">Gyan Sagar Coaching</span>
-              <span className={`block text-[11px] font-medium ${scrolled ? 'text-emerald-700' : 'text-emerald-100'}`}>
+              <span className={`block text-[11px] font-medium ${scrolled ? 'text-blue-700' : 'text-blue-100'}`}>
                 Muzaffarpur, Bihar
               </span>
             </span>
@@ -107,7 +107,7 @@ function Header() {
                 key={link.href}
                 href={link.href}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  scrolled ? 'text-gray-700 hover:text-emerald-700 hover:bg-emerald-50' : 'text-white/90 hover:text-white hover:bg-white/10'
+                  scrolled ? 'text-gray-700 hover:text-blue-700 hover:bg-blue-50' : 'text-white/90 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {link.label}
@@ -115,19 +115,44 @@ function Header() {
             ))}
             <a
               href="#contact"
-              className="ml-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-500 hover:-translate-y-0.5"
+              className="ml-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 hover:-translate-y-0.5"
             >
               Book a demo
             </a>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              aria-pressed={isDark}
+              title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              className={`ml-1 rounded-lg p-2 transition-colors ${
+                scrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'
+              }`}
+            >
+              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
           </nav>
 
-          <button
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            className={`md:hidden p-2 rounded-lg transition-colors ${scrolled ? 'text-gray-900 hover:bg-gray-100' : 'text-white hover:bg-white/10'}`}
-          >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="md:hidden flex items-center gap-1">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              aria-pressed={isDark}
+              title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              className={`p-2 rounded-lg transition-colors ${scrolled ? 'text-gray-900 hover:bg-gray-100' : 'text-white hover:bg-white/10'}`}
+            >
+              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
+            <button
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              className={`p-2 rounded-lg transition-colors ${scrolled ? 'text-gray-900 hover:bg-gray-100' : 'text-white hover:bg-white/10'}`}
+            >
+              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -139,7 +164,7 @@ function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="px-3 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700"
+                className="px-3 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700"
               >
                 {link.label}
               </a>
@@ -147,7 +172,7 @@ function Header() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-lg bg-emerald-600 px-4 py-3 text-center text-sm font-semibold text-white"
+              className="mt-2 rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white"
             >
               Book a demo
             </a>
@@ -160,14 +185,14 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative min-h-screen flex items-center overflow-hidden bg-emerald-950">
+    <section id="top" className="relative min-h-screen flex items-center overflow-hidden bg-blue-950">
       <img
         src="https://images.pexels.com/photos/5212342/pexels-photo-5212342.jpeg?auto=compress&cs=tinysrgb&w=1920"
         alt="Students in a classroom raising hands"
         className="absolute inset-0 h-full w-full object-cover opacity-25"
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-950/95 via-emerald-900/85 to-emerald-950/95" />
-      <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl" />
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-950/95 via-blue-900/85 to-blue-950/95" />
+      <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
       <div className="absolute bottom-0 -left-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 w-full">
@@ -189,7 +214,7 @@ function Hero() {
           </Reveal>
 
           <Reveal delay={200}>
-            <p className="mt-6 text-lg sm:text-xl text-emerald-50/90 leading-relaxed max-w-2xl">
+            <p className="mt-6 text-lg sm:text-xl text-blue-50/90 leading-relaxed max-w-2xl">
               Gyan Sagar Coaching offers focused batches for Class 6–12, board-exam excellence, and
               competitive foundation — with small classes, weekly tests, and teachers who know every
               student by name.
@@ -200,7 +225,7 @@ function Hero() {
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-7 py-3.5 text-base font-bold text-emerald-950 shadow-xl shadow-amber-400/25 transition hover:bg-amber-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-7 py-3.5 text-base font-bold text-blue-950 shadow-xl shadow-amber-400/25 transition hover:bg-amber-300 hover:-translate-y-0.5"
               >
                 Book a free demo class
               </a>
@@ -221,7 +246,7 @@ function Hero() {
                     {stat.value}
                     <span className="text-xl">{stat.suffix}</span>
                   </dt>
-                  <dd className="mt-1 text-sm text-emerald-100/80">{stat.label}</dd>
+                  <dd className="mt-1 text-sm text-blue-100/80">{stat.label}</dd>
                 </div>
               ))}
             </dl>
@@ -230,7 +255,7 @@ function Hero() {
       </div>
 
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce">
-        <a href="#courses" aria-label="Scroll down" className="text-emerald-200/70 hover:text-emerald-100">
+        <a href="#courses" aria-label="Scroll down" className="text-blue-200/70 hover:text-blue-100">
           <ChevronDown className="h-7 w-7" />
         </a>
       </div>
@@ -243,7 +268,7 @@ function Courses() {
     <section id="courses" className="py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-widest text-emerald-700">Our programs</p>
+          <p className="text-sm font-bold uppercase tracking-widest text-blue-700">Our programs</p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
             A batch for every stage of school
           </h2>
@@ -261,18 +286,18 @@ function Courses() {
                 <div
                   className={`group relative h-full rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
                     course.featured
-                      ? 'border-emerald-600 bg-emerald-900 text-white shadow-lg shadow-emerald-900/20'
-                      : 'border-gray-200 bg-white shadow-sm hover:shadow-emerald-900/10'
+                      ? 'border-blue-600 bg-blue-900 text-white shadow-lg shadow-blue-900/20'
+                      : 'border-gray-200 bg-white shadow-sm hover:shadow-blue-900/10'
                   }`}
                 >
                   {course.featured && (
-                    <span className="absolute -top-3 right-6 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-emerald-950 shadow">
+                    <span className="absolute -top-3 right-6 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-blue-950 shadow">
                       Most popular
                     </span>
                   )}
                   <span
                     className={`inline-flex h-12 w-12 items-center justify-center rounded-xl transition-transform group-hover:scale-110 ${
-                      course.featured ? 'bg-emerald-700 text-amber-300' : 'bg-emerald-50 text-emerald-700'
+                      course.featured ? 'bg-blue-700 text-amber-300' : 'bg-blue-50 text-blue-700'
                     }`}
                   >
                     <Icon className="h-6 w-6" />
@@ -280,10 +305,10 @@ function Courses() {
                   <h3 className={`mt-5 text-lg font-bold ${course.featured ? 'text-white' : 'text-gray-900'}`}>
                     {course.name}
                   </h3>
-                  <p className={`mt-1 text-sm font-medium ${course.featured ? 'text-amber-300' : 'text-emerald-700'}`}>
+                  <p className={`mt-1 text-sm font-medium ${course.featured ? 'text-amber-300' : 'text-blue-700'}`}>
                     {course.grades}
                   </p>
-                  <p className={`mt-3 text-sm leading-relaxed ${course.featured ? 'text-emerald-100/90' : 'text-gray-600'}`}>
+                  <p className={`mt-3 text-sm leading-relaxed ${course.featured ? 'text-blue-100/90' : 'text-gray-600'}`}>
                     {course.description}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -291,7 +316,7 @@ function Courses() {
                       <span
                         key={s}
                         className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          course.featured ? 'bg-white/10 text-emerald-50' : 'bg-gray-100 text-gray-700'
+                          course.featured ? 'bg-white/10 text-blue-50' : 'bg-gray-100 text-gray-700'
                         }`}
                       >
                         {s}
@@ -318,14 +343,14 @@ function WhyUs() {
               <img
                 src="https://images.pexels.com/photos/3231358/pexels-photo-3231358.jpeg?auto=compress&cs=tinysrgb&w=1200"
                 alt="Students attentively listening in class"
-                className="rounded-2xl shadow-2xl shadow-emerald-900/20 w-full object-cover aspect-[4/3]"
+                className="rounded-2xl shadow-2xl shadow-blue-900/20 w-full object-cover aspect-[4/3]"
               />
-              <div className="absolute -bottom-6 -right-4 sm:right-8 rounded-2xl bg-emerald-700 px-6 py-5 shadow-xl shadow-emerald-900/30">
+              <div className="absolute -bottom-6 -right-4 sm:right-8 rounded-2xl bg-blue-700 px-6 py-5 shadow-xl shadow-blue-900/30">
                 <div className="flex items-center gap-3">
                   <Trophy className="h-9 w-9 text-amber-300" />
                   <div>
                     <p className="text-2xl font-extrabold text-white leading-none">5.0 ★</p>
-                    <p className="mt-1 text-xs font-medium text-emerald-100">Perfect Google rating</p>
+                    <p className="mt-1 text-xs font-medium text-blue-100">Perfect Google rating</p>
                   </div>
                 </div>
               </div>
@@ -334,7 +359,7 @@ function WhyUs() {
 
           <div>
             <Reveal>
-              <p className="text-sm font-bold uppercase tracking-widest text-emerald-700">Why Gyan Sagar</p>
+              <p className="text-sm font-bold uppercase tracking-widest text-blue-700">Why Gyan Sagar</p>
               <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
                 Teaching that puts every student first
               </h2>
@@ -345,7 +370,7 @@ function WhyUs() {
                 return (
                   <Reveal key={feature.title} delay={i * 80}>
                     <div className="flex gap-4">
-                      <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                      <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                         <Icon className="h-5.5 w-5.5" />
                       </span>
                       <div>
@@ -366,8 +391,8 @@ function WhyUs() {
 
 function Reviews() {
   return (
-    <section id="reviews" className="py-24 bg-emerald-950 relative overflow-hidden">
-      <div className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-emerald-600/20 blur-3xl" />
+    <section id="reviews" className="py-24 bg-blue-950 relative overflow-hidden">
+      <div className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-widest text-amber-300">What families say</p>
@@ -381,16 +406,16 @@ function Reviews() {
             <Reveal key={t.name} delay={i * 100}>
               <figure className="flex h-full flex-col rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur transition hover:bg-white/10 hover:-translate-y-1 duration-300">
                 <Stars />
-                <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-emerald-50/90">
+                <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-blue-50/90">
                   “{t.text}”
                 </blockquote>
                 <figcaption className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-400/90 text-sm font-bold text-emerald-950">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-400/90 text-sm font-bold text-blue-950">
                     {t.name.charAt(0)}
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-white">{t.name}</p>
-                    <p className="text-xs text-emerald-200/70">{t.meta}</p>
+                    <p className="text-xs text-blue-200/70">{t.meta}</p>
                   </div>
                 </figcaption>
               </figure>
@@ -420,7 +445,7 @@ function Faq() {
     <section id="faq" className="py-24 bg-gray-50">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center">
-          <p className="text-sm font-bold uppercase tracking-widest text-emerald-700">FAQ</p>
+          <p className="text-sm font-bold uppercase tracking-widest text-blue-700">FAQ</p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
             Questions parents ask us
           </h2>
@@ -431,14 +456,14 @@ function Faq() {
             const isOpen = openIndex === i;
             return (
               <Reveal key={faq.q} delay={i * 60}>
-                <div className={`rounded-2xl border bg-white transition-shadow ${isOpen ? 'border-emerald-300 shadow-lg shadow-emerald-900/5' : 'border-gray-200'}`}>
+                <div className={`rounded-2xl border bg-white transition-shadow ${isOpen ? 'border-blue-300 shadow-lg shadow-blue-900/5' : 'border-gray-200'}`}>
                   <button
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                   >
                     <span className="font-semibold text-gray-900">{faq.q}</span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-emerald-700 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                      className={`h-5 w-5 shrink-0 text-blue-700 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
                   <div
@@ -489,14 +514,14 @@ function EnquiryForm() {
   };
 
   const inputClass =
-    'w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20';
+    'w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20';
 
   return (
     <section id="contact" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid gap-14 lg:grid-cols-2">
           <Reveal>
-            <p className="text-sm font-bold uppercase tracking-widest text-emerald-700">Visit us</p>
+            <p className="text-sm font-bold uppercase tracking-widest text-blue-700">Visit us</p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
               Book a free demo class
             </h2>
@@ -507,17 +532,17 @@ function EnquiryForm() {
 
             <div className="mt-10 space-y-5">
               <a href={SITE.mapsUrl} target="_blank" rel="noreferrer" className="flex gap-4 group">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-100">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-100">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="font-semibold text-gray-900">Address</p>
-                  <p className="mt-0.5 text-gray-600 leading-relaxed group-hover:text-emerald-700 transition">{SITE.address}</p>
+                  <p className="mt-0.5 text-gray-600 leading-relaxed group-hover:text-blue-700 transition">{SITE.address}</p>
                 </div>
               </a>
 
               <div className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                   <Clock className="h-5 w-5" />
                 </span>
                 <div>
@@ -534,12 +559,12 @@ function EnquiryForm() {
                 href={`mailto:${SITE.email}`}
                 className="flex gap-4 group"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-100">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-100">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="font-semibold text-gray-900">Email</p>
-                  <p className="mt-0.5 text-gray-600 group-hover:text-emerald-700 transition">{SITE.email}</p>
+                  <p className="mt-0.5 text-gray-600 group-hover:text-blue-700 transition">{SITE.email}</p>
                 </div>
               </a>
 
@@ -549,23 +574,23 @@ function EnquiryForm() {
                 rel="noreferrer"
                 className="flex gap-4 group"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-100">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-100">
                   <Instagram className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="font-semibold text-gray-900">Instagram</p>
-                  <p className="mt-0.5 text-gray-600 group-hover:text-emerald-700 transition">{SITE.instagramHandle}</p>
+                  <p className="mt-0.5 text-gray-600 group-hover:text-blue-700 transition">{SITE.instagramHandle}</p>
                 </div>
               </a>
             </div>
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-7 sm:p-9 shadow-xl shadow-emerald-900/5">
+            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-7 sm:p-9 shadow-xl shadow-blue-900/5">
               {state === 'success' ? (
                 <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-                    <CheckCircle2 className="h-9 w-9 text-emerald-700" />
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
+                    <CheckCircle2 className="h-9 w-9 text-blue-700" />
                   </span>
                   <h3 className="mt-6 text-2xl font-bold text-gray-900">Enquiry received!</h3>
                   <p className="mt-3 max-w-sm text-gray-600 leading-relaxed">
@@ -573,7 +598,7 @@ function EnquiryForm() {
                   </p>
                   <button
                     onClick={() => setState('idle')}
-                    className="mt-8 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
+                    className="mt-8 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
                   >
                     Send another enquiry
                   </button>
@@ -647,7 +672,7 @@ function EnquiryForm() {
                   <button
                     type="submit"
                     disabled={state === 'submitting'}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {state === 'submitting' ? (
                       <>
@@ -671,20 +696,20 @@ function EnquiryForm() {
 
 function Footer() {
   return (
-    <footer className="bg-emerald-950 text-emerald-100">
+    <footer className="bg-blue-950 text-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 text-white">
                 <GraduationCap className="h-6 w-6" />
               </span>
               <p className="font-bold text-white leading-tight">
                 Gyan Sagar
-                <span className="block text-sm font-medium text-emerald-300">Coaching</span>
+                <span className="block text-sm font-medium text-blue-300">Coaching</span>
               </p>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-emerald-200/80">
+            <p className="mt-4 text-sm leading-relaxed text-blue-200/80">
               The best coaching in the city — trusted by students and families across Muzaffarpur.
             </p>
           </div>
@@ -694,7 +719,7 @@ function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-emerald-200/80 hover:text-white transition">
+                  <a href={link.href} className="text-blue-200/80 hover:text-white transition">
                     {link.label}
                   </a>
                 </li>
@@ -704,8 +729,8 @@ function Footer() {
 
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-amber-300">Visit</p>
-            <p className="mt-4 text-sm leading-relaxed text-emerald-200/80">{SITE.address}</p>
-            <p className="mt-3 text-sm text-emerald-200/80">Opens 7:00 AM, Mon–Sat</p>
+            <p className="mt-4 text-sm leading-relaxed text-blue-200/80">{SITE.address}</p>
+            <p className="mt-3 text-sm text-blue-200/80">Opens 7:00 AM, Mon–Sat</p>
           </div>
 
           <div>
@@ -726,12 +751,12 @@ function Footer() {
             </a>
             <div className="mt-4 flex items-center gap-2">
               <Stars className="h-3.5 w-3.5" />
-              <span className="text-xs text-emerald-200/80">5.0 on Google</span>
+              <span className="text-xs text-blue-200/80">5.0 on Google</span>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-emerald-200/60">
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-blue-200/60">
           <p>© {new Date().getFullYear()} Gyan Sagar Coaching, Muzaffarpur. All rights reserved.</p>
           <p className="inline-flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5" /> Kalibari Rd, Malighat, Muzaffarpur, Bihar
@@ -743,9 +768,19 @@ function Footer() {
 }
 
 export default function App() {
+  const [isDark, setIsDark] = useState(() => {
+    const savedTheme = localStorage.getItem('gyansagar-theme');
+    return savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    localStorage.setItem('gyansagar-theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
+
   return (
     <div className="font-sans antialiased bg-white">
-      <Header />
+      <Header isDark={isDark} onToggleTheme={() => setIsDark((current) => !current)} />
       <main>
         <Hero />
         <Courses />
