@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { GraduationCap, Menu, X, Star, MapPin, Phone, Clock, Instagram, Mail, Send, CheckCircle2, Loader2, ChevronDown, Users, ClipboardCheck, FileText, IndianRupee, Trophy, BookOpen, Calculator, FlaskConical, Target, Languages, Presentation } from 'lucide-react';
+import { GraduationCap, Menu, X, Star, MapPin, Clock, Instagram, Mail, Send, CheckCircle2, Loader2, ChevronDown, Users, ClipboardCheck, FileText, IndianRupee, Trophy, BookOpen, Calculator, FlaskConical, Target, Languages, Presentation } from 'lucide-react';
 import { SITE, STATS, COURSES, FEATURES, TESTIMONIALS, FAQS, type Course, type Feature } from '@/data/site';
 import { supabase } from '@/lib/supabase';
 
@@ -469,6 +469,10 @@ function EnquiryForm() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!supabase) {
+      setState('error');
+      return;
+    }
     setState('submitting');
     const { error } = await supabase.from('enquiries').insert({
       name: form.name.trim(),
@@ -754,3 +758,4 @@ export default function App() {
     </div>
   );
 }
+
